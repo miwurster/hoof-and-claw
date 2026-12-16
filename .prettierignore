@@ -8,3 +8,5 @@ acceptance/playwright-report/
 tools/oxlint/anti-slop/
 .sqlx/
 contract/src/
+.claude/skills/
+skills-lock.json
