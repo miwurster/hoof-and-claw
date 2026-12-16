@@ -3,7 +3,6 @@
 This log is a rough estimate of the time per day, in Berlin time, that went into this repo through Claude Code sessions.
 `Active` is time the human and the agent worked together; `AFK` is time an agent ran unattended.
 Pauses over 15 minutes count zero, parallel sessions count once, and sessions spent on this log count zero.
-The agent updates this file on request as described in `docs/agents/time-log.md`.
 
 Most of this time went into the groundwork a production service needs before its first feature: 15 ADRs, the architecture and coding standards, a Green gate with acceptance tests and performance budgets, CI, infrastructure, and a verification loop in which agents prove their own changes.
 About half of the commits are `docs` commits.
