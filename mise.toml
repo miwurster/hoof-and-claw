@@ -1,6 +1,10 @@
 # Every task of the repo, the Green gate included (ADR 0012, ADR 0013).
 # The Rust toolchain is pinned in rust-toolchain.toml (ADR 0006).
 
+[settings]
+# Without this, a Rust version in a developer's global mise config overrides rust-toolchain.toml, because mise exports it as RUSTUP_TOOLCHAIN.
+idiomatic_version_file_enable_tools = ["rust"]
+
 [tools]
 node = "24.21.0"
 pnpm = "12.16.1"
