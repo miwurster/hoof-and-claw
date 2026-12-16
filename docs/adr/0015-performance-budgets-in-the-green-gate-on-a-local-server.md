@@ -20,7 +20,7 @@ It does not prove capacity on Render Starter, and it does not look for a breakin
 ### Build
 
 `mise run launch` builds `server` with `--features test-controls` in a Cargo profile `gate`, which inherits from `release` but turns off LTO and uses `codegen-units = 16`.
-The acceptance suite, the performance run and `docs/agents/verification.md` share this one build, so the Green gate compiles the server once.
+The acceptance suite, the performance run and `docs/agents/running-the-app.md` share this one build, so the Green gate compiles the server once.
 A debug build would say nothing about performance, and the full `release` profile compiles too slowly for every gate.
 The Dockerfile Render builds keeps the `release` profile.
 

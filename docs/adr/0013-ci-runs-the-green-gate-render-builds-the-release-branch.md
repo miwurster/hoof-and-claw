@@ -10,7 +10,7 @@ This keeps the pipeline free of image publishing and secrets, and every deploy i
 
 - **Triggers.** `push` to `main` and `pull_request` against `main`, nothing else.
 - **Superseded runs.** One concurrency group per workflow and ref with `cancel-in-progress`, so a newer run cancels the older one on `main` and on a pull request alike.
-- **One job, one command.** The job runs `mise run gate`, the same command agents and `docs/agents/verification.md` call (ADR 0012), with caches for Cargo, pnpm and the Playwright browsers.
+- **One job, one command.** The job runs `mise run gate`, the same command `AGENTS.md` tells agents to run (ADR 0012), with caches for Cargo, pnpm and the Playwright browsers.
 - **Task runner.** `mise` defines the Green gate and the other tasks, and pins Node, pnpm, `cargo-nextest`, `cargo-deny` and `cargo-shear`; the Rust toolchain stays in `rust-toolchain.toml` (ADR 0006).
 - **Actions.** The workflows pin third-party actions by commit SHA, and Dependabot updates them weekly; it updates nothing else.
 - **No ruleset.** There is no branch protection and no required check, because work lands trunk-based on `main`.

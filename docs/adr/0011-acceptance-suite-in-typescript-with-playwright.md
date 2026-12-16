@@ -133,7 +133,6 @@ The rules of the brief form the first set: the visible Score and price, one Gues
 - ADR 0008's `acceptance` crate becomes the TypeScript package `acceptance/`, and `test-controls` gains the command to set the clock.
 - The API driver and the controls driver build on the types ADR 0014 generates.
 - The gate tests only Chromium, so it does not catch bugs that only Firefox or Safari show.
-- `docs/agents/verification.md` drives the app through the same control channels, and runs a covered criterion's test case alone.
-  It drives an uncovered criterion with `curl` and a browser rather than the DSL, because verification writes nothing to the repo.
-- The worker fixture and `docs/agents/verification.md` start the server with the same task, `mise run launch`.
+- `docs/agents/running-the-app.md` drives the app by hand, with `curl` and a browser, through the same control channels.
+- The worker fixture and `docs/agents/running-the-app.md` start the server with the same task, `mise run launch`.
   It builds in the Cargo profile `gate`, which the performance cases share (ADR 0015).

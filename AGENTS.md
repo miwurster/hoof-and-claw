@@ -1,31 +1,35 @@
-## Coding standards
+## Verification checks
 
-Read `CODING_STANDARDS.md` before you write code that handles a price, the time, a state, a store port, an error, or an acceptance case.
+A code change is done when `mise run gate` passes; after a push, when `gh run watch` ends green.
 
-## Architecture
+1. **While working**, the single check that covers what you just changed:
+   - One crate's tests: `cargo nextest run -p <crate> --all-features`.
+   - One SPA test: `pnpm --filter spa test <file>`.
+   - One acceptance case: `pnpm --filter acceptance test --project api -g "<case title>"`, then again with `--project ui`.
+   - Anything else: the part of the gate that covers it, `mise run gate:<part>`; `mise tasks` lists them.
+2. **After changing a wire type** in `web` or `test-controls`: `mise run contract`, and commit what it regenerates in `contract/`.
+3. **Before push**: `mise run gate`, the Green gate, which is all CI runs.
+4. **After push**: `gh run watch`.
 
-Read `ARCHITECTURE.md` before you add a crate, package, module, port or adapter, wire the server, or add a component or test layer.
-
-## Working rules
-
-- Run `mise run gate` before you hand work over; it is the Green gate.
-- Prove a finished change with the `verification` skill in a fresh subagent, briefed only with what was asked and where the change lives, so the proof stays independent of the session that made the change.
-- The ADRs in `docs/adr/` hold the reasons; `ARCHITECTURE.md`, `CODING_STANDARDS.md` and `docs/agents/verification.md` hold the rules.
-  An ADR change that changes a rule updates the file holding that rule in the same commit.
+After cloning, and whenever `pnpm-lock.yaml` changes, run `pnpm install --frozen-lockfile`.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues and specs live in GitHub Issues of `miwurster/hoof-and-claw`, managed with the `gh` CLI.
-See `docs/agents/issue-tracker.md`.
+GitHub issues in `miwurster/hoof-and-claw`, via `gh`.
+To file, read, claim, label or close an issue, follow `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-The five default triage labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
-See `docs/agents/triage-labels.md`.
+The five default labels, each equal to its role name.
+To apply or read one, follow `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root.
-See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root.
+Before naming a domain concept or changing what an ADR decides, follow `docs/agents/domain.md`.
+
+### Running the app
+
+To see a change work in the running game, or reproduce a bug as a Player hits it, follow `docs/agents/running-the-app.md`.

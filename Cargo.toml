@@ -64,7 +64,7 @@ indexing_slicing = "deny"
 lto = "fat"
 codegen-units = 1
 
-# The build the acceptance suite, the performance cases and verification share (ADR 0015).
+# The build the acceptance suite, the performance cases and a local launch share (ADR 0015).
 [profile.gate]
 inherits = "release"
 lto = false

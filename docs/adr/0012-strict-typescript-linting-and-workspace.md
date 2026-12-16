@@ -34,7 +34,7 @@ dependency-cruiser enforces the layers of the acceptance suite (ADR 0011) and th
 - A **pnpm workspace** holds the TypeScript packages: the SPA and `acceptance/`, and `contract/`, the TypeScript types generated from the server's wire types (ADR 0014).
 - The **Cargo workspace** holds the server's crates (ADR 0008).
 - **One task runner**, `mise`, defines the Green gate as one command (ADR 0013).
-  Agents, CI and `docs/agents/verification.md` all call that command.
+  Agents and CI both call that command.
 
 ## Considered Options
 

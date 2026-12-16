@@ -13,7 +13,7 @@ terraform = "1.16.6"
 [env]
 _.path = ["node_modules/.bin"]
 
-# Launch: a local server with the test controls, as the acceptance suite and verification start it.
+# Launch: a local server with the test controls, as the acceptance suite and docs/agents/running-the-app.md start it.
 
 [tasks."build:spa"]
 description = "Build the SPA into spa/dist"
