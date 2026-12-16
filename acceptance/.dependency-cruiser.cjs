@@ -1,4 +1,4 @@
-// The acceptance suite's four layers (ADR 0011, ARCHITECTURE.md).
+// The acceptance suite's four layers (ADR 0011).
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
   forbidden: [

@@ -1,9 +1,24 @@
 # Coding standards
 
-This repo's own code rules, on top of the code review baseline.
+The rules a reviewer checks on a diff, on top of the code review baseline.
 A rule here wins over a lens default on the same concern.
-Where a rule needs a concrete crate, package or module, `ARCHITECTURE.md` owns it.
-What the compiler, Clippy, Oxlint, anti-slop, Stylelint or cargo-deny already enforce is configured there and not repeated here.
+What the Green gate already fails on, a lint, an architecture test or a dependency-cruiser rule, is not here.
+
+## Crates and modules
+
+- A crate is cut by area of the game, never by technical layer; an adapter crate is named after its technology (ADR 0008).
+- A core is synchronous and does no I/O: it takes time and prices as values and returns decisions, and `game` is the one asynchronous shell that runs the cores.
+- A module is named after a glossary term (`guess.rs`, `score.rs`).
+- Encapsulation comes from modules and `pub(crate)`, not from traits.
+
+## Ports and wiring
+
+- A port is a plain trait named after the capability in glossary terms: `PriceSource`, never `PriceSourcePort`, `IPriceSource`, `PriceSourceImpl`, or a `Service`, `Manager` or `Repository` suffix.
+- A trait exists only where two implementations exist; everything else is a concrete type or a free function.
+- A core owns the port it needs, one store port per core; `game` owns `Clock` and `Fanout`.
+- Every adapter of a port, fake included, passes one shared test suite for that port, kept next to the port.
+- `game` takes its adapters as generic parameters, never as `dyn`, and a port uses native `async fn`, without `async-trait` or `trait-variant`.
+- `main` in `server` builds the concrete adapters with ordinary constructors; there is no dependency injection container.
 
 ## Prices
 
@@ -44,14 +59,30 @@ ADR 0014 fixes the routes, payloads and status codes.
 - The client decodes a response body or an event in exactly one place, the game hook, with one `as` to the generated type.
 - Only the game hook reconnects the stream; it closes the old `EventSource` first and waits a random, growing delay.
 
+## SPA
+
+- Routes are defined in code under `spa/src/routes/`, with no file-based routing and no route loaders.
+- State lives in the one pure reducer in `spa/src/game/`, which takes the state and a server event or a user action and returns the new state; there is no data library such as TanStack Query, Redux or Zustand (ADR 0005).
+- The game hook beside it owns the `EventSource` and every `fetch`, and feeds the reducer.
+- One container per route wires the hook to presentational components, which receive only props and callbacks.
+- A design token is a CSS custom property in `spa/src/styles/tokens.css`, named as in `docs/design/visual-direction.md`; a component's CSS Module takes its colors, type, spacing, radii and motion from tokens.
+
 ## Lint exceptions
 
-- A Rust exception is `#[expect(lint, reason = "...")]` on the narrowest item, never `#[allow]`.
+- A Rust `#[expect]` sits on the narrowest item.
 - A TypeScript exception disables one rule for one line with a reason, never for a file.
-- A TypeScript type assertion (`as`) carries a `// SAFETY:` comment saying why it holds.
+
+## Tests
+
+- A rule is tested at the lowest layer that owns it: a domain rule in its core, a port's contract in the port's shared suite, orchestration in `game` with the fakes, the reducer, the hook and each component beside their code in `spa/`.
+  The acceptance suite covers the whole app through its public interface.
+- A fake is written by hand; there is no `mockall`.
 
 ## Acceptance tests
 
+- Every case runs in the Playwright projects `ui` and `api`; a case limited to one carries that project's tag with the reason beside it.
+- A performance case has a budget and runs only in the project `performance`, through the API driver (ADR 0015).
+- A check in `smoke/` runs against the deployed service, so it uses no test controls (ADR 0013).
 - A test case speaks only in glossary terms through the DSL: no endpoint, selector, cookie or status code appears in `cases/`.
 - A price in a test case is a dollar string such as `"64,000.00"`; the drivers convert it to cents.
 - The UI driver finds an element by its role and accessible name, and uses `data-testid` only where no role fits.

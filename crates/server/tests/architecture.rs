@@ -1,11 +1,11 @@
-//! The architecture rules of `ARCHITECTURE.md` that the compiler alone does not enforce.
+//! The architecture rules of ADR 0008 that the compiler alone does not enforce.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use cargo_metadata::{CargoOpt, DependencyKind, Metadata, MetadataCommand, Package};
 
-/// Crates outside the workspace that only the crates in the table may depend on, and only as the table says.
+/// Crates outside the workspace that a workspace crate may depend on only where `may_depend_on` says so.
 const INFRASTRUCTURE: &[&str] = &[
     "anyhow",
     "axum",
@@ -21,7 +21,7 @@ const INFRASTRUCTURE: &[&str] = &[
 const MODULE_NAMES_THAT_SAY_NOTHING: &[&str] =
     &["models", "services", "repositories", "utils", "helpers"];
 
-/// The "May depend on" column of the crate table in `ARCHITECTURE.md`: workspace crates, then infrastructure.
+/// What each crate may depend on: workspace crates, then infrastructure.
 fn may_depend_on(krate: &str) -> Option<(&'static [&'static str], &'static [&'static str])> {
     let rule: (&[&str], &[&str]) = match krate {
         "prices" => (&[], &[]),
@@ -72,7 +72,7 @@ fn workspace_packages(metadata: &Metadata) -> Vec<&Package> {
 }
 
 #[test]
-fn crate_graph_follows_the_table() {
+fn crates_depend_only_on_what_they_may() {
     let metadata = metadata(CargoOpt::AllFeatures).expect("cargo metadata should run");
     let members: BTreeSet<&str> = workspace_packages(&metadata)
         .iter()
@@ -84,7 +84,7 @@ fn crate_graph_follows_the_table() {
         let name = package.name.as_str();
         let Some((crates, infrastructure)) = may_depend_on(name) else {
             violations.push(format!(
-                "crate `{name}` is not in the crate table of ARCHITECTURE.md; add it there and to `may_depend_on` in {}",
+                "crate `{name}` has no entry in `may_depend_on`; add one in {}",
                 file!()
             ));
             continue;
@@ -103,7 +103,7 @@ fn crate_graph_follows_the_table() {
             };
             if !allowed {
                 violations.push(format!(
-                    "crate `{name}` depends on `{dependency}`, but ARCHITECTURE.md allows `{name}` only {crates:?} and {infrastructure:?}"
+                    "crate `{name}` depends on `{dependency}`, but `may_depend_on` allows it only {crates:?} and {infrastructure:?}"
                 ));
             }
         }

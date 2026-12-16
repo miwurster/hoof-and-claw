@@ -106,8 +106,8 @@
     <header>
       <h1>Hoof &amp; Claw: C4 model</h1>
       <p>
-        Guess whether BTC/USD is higher or lower one minute from now. Sources: <code>ARCHITECTURE.md</code>,
-        <code>GLOSSARY.md</code>, <code>docs/adr/</code>, <code>infra/main.tf</code>.
+        Guess whether BTC/USD is higher or lower one minute from now. Sources: <code>GLOSSARY.md</code>,
+        <code>docs/adr/</code>, <code>infra/main.tf</code>.
       </p>
     </header>
     <div class="legend">
@@ -183,7 +183,7 @@ flowchart TB
       <p>
         Crates are cut by area of the domain. The cores are synchronous and pure; <code>game</code> is the one async
         shell; adapters plug into ports the cores own. Arrows follow the allowed crate dependencies, enforced by
-        <code>crate_graph_follows_the_table</code>.
+        <code>crates_depend_only_on_what_they_may</code>.
       </p>
       <div class="diagram">
         <pre class="mermaid">

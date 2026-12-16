@@ -19,9 +19,9 @@ The acceptance test suite is not a crate but the TypeScript package `acceptance/
 | `game` | shell, async | the running game: takes prices from `PriceSource`, runs the cores, persists before it acknowledges, fans events out to the SSE streams; owns the `Clock` and `Fanout` ports | the cores, `tokio` |
 | `bitstamp` | adapter | `PriceSource` over Bitstamp's WebSocket feed and REST seed (ADR 0007) | `prices`, `tokio`, `tokio-tungstenite`, `rustls` |
 | `sqlite` | adapter | every core's store port on one database file and one write connection | the cores, `sqlx` |
-| `web` | adapter | axum routes, the SSE stream, the identity cookie, static files | `game`, the cores, `axum`, `tower-http` |
+| `web` | adapter | axum routes, the SSE stream, the identity cookie, static files, the wire types of the API contract (ADR 0014) | `game`, the cores, `axum`, `tower-http`, `serde`, `ts-rs` |
 | `server` | binary | configuration, wiring, start-up | every crate above |
-| `test-controls` | test adapter | a controllable `Clock` and `PriceSource`, and the HTTP endpoints that drive them (ADR 0011) | `game`, `prices`, `axum` |
+| `test-controls` | test adapter | a controllable `Clock`, `PriceSource` and store, the HTTP endpoints that drive them (ADR 0011), and their wire types | `game`, the cores, `axum`, `serde`, `ts-rs` |
 
 Inside a crate, modules are named after glossary terms (`guess.rs`, `score.rs`), never `models/`, `services/`, `repositories/` or `utils/`.
 
@@ -70,7 +70,7 @@ If the server dies between the two, a link without a Player is left, and it read
 
 All three run in the Green gate.
 
-- **The crate graph.** One architecture test reads `cargo metadata` and checks each crate's dependencies against the "May depend on" column above, failing with a message that names the crate, the forbidden dependency and the rule.
+- **The crate graph.** One architecture test reads `cargo metadata` and checks each crate's dependencies against its function `may_depend_on`, which holds the "May depend on" column above, failing with a message that names the crate, the forbidden dependency and the rule.
   It lives in `crates/server/tests/architecture.rs`, because `server` already depends on every crate, and it also fails on a module named `models`, `services`, `repositories`, `utils` or `helpers`.
 - **cargo-deny `wrappers`.** Only the crates named above may depend directly on `tokio`, `sqlx`, `axum`, `tower-http` and `tokio-tungstenite`.
 - **Clippy.** `disallowed-methods` allows `SystemTime::now` and `Instant::now` only in the system clock adapter, and `disallowed-types` forbids `f32` and `f64` in the cores.

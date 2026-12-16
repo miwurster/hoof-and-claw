@@ -168,8 +168,8 @@
       <h1>Hoof &amp; Claw: Rust server architecture</h1>
       <p>
         Three views of the Cargo workspace in <code>crates/</code>: the SSE stream over time, the crates as layers, and
-        the crates as rings around the game rules. Sources: <code>ARCHITECTURE.md</code>, ADRs 0002, 0007, 0008 and
-        0010, <code>crates/web/src/stream.rs</code>, <code>crates/game/src/game.rs</code>,
+        the crates as rings around the game rules. Sources: <code>crates/server/tests/architecture.rs</code>, ADRs 0002,
+        0007, 0008 and 0010, <code>crates/web/src/stream.rs</code>, <code>crates/game/src/game.rs</code>,
         <code>crates/game/src/fanout.rs</code>.
       </p>
     </header>
@@ -355,10 +355,10 @@
     <section id="layers">
       <h2>2 · Crates as layers</h2>
       <p>
-        Each layer may depend only on the layers below it, enforced by <code>crate_graph_follows_the_table</code> in
-        <code>crates/server/tests/architecture.rs</code>. Only the crates named here may use <code>tokio</code>,
-        <code>sqlx</code>, <code>axum</code>, <code>tower-http</code> or <code>tokio-tungstenite</code>, enforced by
-        cargo-deny in <code>deny.toml</code>.
+        Each layer may depend only on the layers below it, enforced by
+        <code>crates_depend_only_on_what_they_may</code> in <code>crates/server/tests/architecture.rs</code>. Only the
+        crates named here may use <code>tokio</code>, <code>sqlx</code>, <code>axum</code>, <code>tower-http</code> or
+        <code>tokio-tungstenite</code>, enforced by cargo-deny in <code>deny.toml</code>.
       </p>
       <div class="layers">
         <div class="layer binary">

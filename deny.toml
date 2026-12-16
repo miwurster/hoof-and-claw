@@ -45,8 +45,8 @@ reason = "TLS goes through rustls (ADR 0006)"
 crate = "openssl-sys"
 reason = "TLS goes through rustls (ADR 0006)"
 
-# Only the crates in ARCHITECTURE.md's table may depend directly on these, besides the third-party crates built on them.
-# A wrapper a crate of the table does not use yet is added with the crate, because cargo-deny warns on an unused one.
+# Only the crates `may_depend_on` in crates/server/tests/architecture.rs allows may depend directly on these, besides the third-party crates built on them.
+# A wrapper a listed crate does not use yet is added with the crate, because cargo-deny warns on an unused one.
 [[bans.deny]]
 crate = "tokio"
 wrappers = [

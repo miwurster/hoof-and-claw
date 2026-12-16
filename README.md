@@ -328,7 +328,7 @@ Terraform describes the Render service; `infra/README.md` says how to apply it.
 ## Going deeper
 
 None of these is needed to understand this README:
-`ARCHITECTURE.md` (where code goes and which test enforces each rule), `CODING_STANDARDS.md`, `GLOSSARY.md`, and the decision records in `docs/adr/`.
+`CODING_STANDARDS.md` (the rules a reviewer checks), `GLOSSARY.md`, and the decision records in `docs/adr/`.
 
 ## License
 

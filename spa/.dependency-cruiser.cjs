@@ -1,4 +1,4 @@
-// The SPA's layers (ARCHITECTURE.md): presentational components take props, and the SPA sees only the game's contract.
+// The SPA's layers (ADR 0005): presentational components take props, and the SPA sees only the game's contract.
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
   forbidden: [
